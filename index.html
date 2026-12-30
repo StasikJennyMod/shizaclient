@@ -3,103 +3,428 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShizaClient — Minecraft 1.21.11 Fabric mod</title>
-  <meta name="description" content="ShizaClient — минималистичный клиент для Minecraft 1.21.11 Fabric: ClickGui, модули, конфиги и HUD.">
-  <meta name="theme-color" content="#08090c">
-  <meta property="og:title" content="ShizaClient">
-  <meta property="og:description" content="Минималистичный клиент для Minecraft 1.21.11 Fabric.">
+  <title>ShizaClient — лучший клиент для комфортной игры</title>
+  <meta name="description" content="ShizaClient — клиент для Minecraft 1.21.11 Fabric: продуманный ClickGui, модули, конфиги и HUD. Лучший клиент для комфортной игры.">
+  <meta name="keywords" content="shiza, shiza client, shizaclient, minecraft, fabric, 1.21.11, майнкрафт, клиент, ClickGui, читы">
+  <meta name="theme-color" content="#121214">
+  <meta property="og:title" content="ShizaClient — лучший клиент для комфортной игры">
+  <meta property="og:description" content="Клиент для Minecraft 1.21.11 Fabric: ClickGui, модули, конфиги и HUD.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090c'/%3E%3Cpath d='M44 20c-4-3-9-4-13-3-6 1-9 5-9 9 0 5 4 7 10 8 5 1 8 2 8 5 0 4-5 6-10 5-4-1-7-2-10-4' fill='none' stroke='%237C5CFF' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121214'/%3E%3Cpath d='M44 20c-4-3-9-4-13-3-6 1-9 5-9 9 0 5 4 7 10 8 5 1 8 2 8 5 0 4-5 6-10 5-4-1-7-2-10-4' fill='none' stroke='%237C5CFF' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>ShizaClient</span>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top" aria-label="ShizaClient">
+        <span class="brand-logo">S</span>
+        <span>Shiza<span class="brand-accent">Client</span></span>
       </a>
-      <nav class="nav" aria-label="Навигация">
-        <a href="#about">О моде</a>
-        <a href="#install">Установка</a>
-        <a href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">GitHub</a>
+
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#about">О нас</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#showcase">ClickGui</a>
+        <a href="#download">Скачать</a>
+        <a href="#support">Поддержка</a>
       </nav>
-      <a class="btn btn-sm" href="#install">Скачать</a>
+
+      <div class="nav-actions">
+        <a class="icon-btn" href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.4a5.8 5.8 0 0 0-1.6-4 5.4 5.4 0 0 0-.1-4S18 1 15.5 3A13.4 13.4 0 0 0 9 3C6.5 1 5 2.1 5 2.1a5.4 5.4 0 0 0-.1 4A5.8 5.8 0 0 0 3.3 10c0 5.8 3.5 7 6.8 7.4a3.4 3.4 0 0 0-1 2.6V22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/StasikJennyMod/shizaclient/releases/latest" target="_blank" rel="noopener">Скачать</a>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero wrap">
-      <p class="mono">Minecraft 1.21.11 · Fabric</p>
-      <h1>Shiza<span>Client</span></h1>
-      <p class="lead">Минималистичный клиент для Minecraft: продуманный ClickGui, модули, конфиги и HUD. Ничего лишнего.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/StasikJennyMod/shizaclient/releases/latest" target="_blank" rel="noopener">
-          Скачать
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
-        </a>
-        <a class="btn" href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">Исходники</a>
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow-1"></div>
+        <div class="hero-glow hero-glow-2"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-left">
+          <span class="hero-tag"><i></i>Minecraft 1.21.11 · Fabric</span>
+          <h1>ShizaClient — лучший клиент для комфортной игры.</h1>
+          <p>Прокачай свой геймплей: продуманный ClickGui, гибкие модули, конфиги и HUD — всё в одном клиенте. Ничего лишнего.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary btn-lg" href="https://github.com/StasikJennyMod/shizaclient/releases/latest" target="_blank" rel="noopener">
+              Скачать клиент
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">Исходники</a>
+          </div>
+          <div class="hero-note">
+            <span>Бесплатно</span><span>Открытый код</span><span>Fabric 1.21.11</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="gui" aria-hidden="true">
+            <div class="gui-titlebar">
+              <span class="gui-logo">S</span>
+              <span class="gui-name">Shiza</span>
+              <span class="gui-search">Поиск модулей…</span>
+            </div>
+            <div class="gui-body">
+              <aside class="gui-rail">
+                <span class="active">Combat</span>
+                <span>Movement</span>
+                <span>Player</span>
+                <span>Render</span>
+                <span>Misc</span>
+                <em></em>
+                <span>Favorites</span>
+                <span>Configs</span>
+                <span>HUD</span>
+              </aside>
+              <div class="gui-list">
+                <div class="gui-row"><span class="pill on"></span>Kill Aura<i>on</i></div>
+                <div class="gui-row"><span class="pill"></span>Criticals</div>
+                <div class="gui-row active"><span class="pill on"></span>Velocity<i>on</i></div>
+                <div class="gui-row"><span class="pill"></span>Auto Clicker</div>
+                <div class="gui-row"><span class="pill"></span>Reach</div>
+                <div class="gui-row"><span class="pill"></span>Trigger Bot</div>
+              </div>
+              <aside class="gui-inspector">
+                <div class="gui-h">Velocity</div>
+                <div class="gui-field">
+                  <label>Mode</label>
+                  <span class="gui-pills"><b>Jump</b><b>Cancel</b><b>Reverse</b></span>
+                </div>
+                <div class="gui-field">
+                  <label>Horizontal</label>
+                  <span class="gui-slider"><i style="width:62%"></i></span>
+                </div>
+                <div class="gui-field">
+                  <label>Vertical</label>
+                  <span class="gui-slider"><i style="width:38%"></i></span>
+                </div>
+                <div class="gui-field gui-field-row">
+                  <label>Sync</label>
+                  <span class="gui-toggle"></span>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <span class="eyebrow">О нас</span>
+            <h2>Лучший клиент для комфортной игры</h2>
+            <p>
+              Мы предоставляем тебе лучший клиент для комфортной игры, который подарит
+              максимум удовольствия от Minecraft. ShizaClient создан для Fabric 1.21.11:
+              лёгкий, быстрый и понятный с первого запуска.
+            </p>
+            <p>
+              Настраивай внешний вид под себя, собирай конфиги, открывай для себя новые
+              возможности и играй так, как удобно именно тебе.
+            </p>
+          </div>
+          <div class="about-quote reveal">
+            <p>«Минимум лишнего — максимум контроля над игрой».</p>
+            <span>Команда ShizaClient</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section wrap" id="about">
-      <div class="rows">
-        <div class="row">
-          <span class="num">01</span>
-          <div>
-            <h2>ClickGui</h2>
-            <p>Три зоны: категории, список модулей и панель настроек. Пять тем, поиск, избранное и бинды.</p>
+    <!-- ===== BENEFITS ===== -->
+    <section class="section section-tight" id="benefits">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit benefit-title reveal">
+            <span class="eyebrow">Преимущества</span>
+            <h2>Наши преимущества</h2>
+            <p>Мы кратко изложили, что ты гарантированно получишь вместе с ShizaClient.</p>
           </div>
+
+          <article class="benefit reveal">
+            <div class="benefit-header">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span>Визуальные функции</span>
+            </div>
+            <p>Большое количество визуальных модулей, которые сделают твою игру более красочной. А оформление клиента можно настроить под себя и сделать его по-настоящему красивым.</p>
+          </article>
+
+          <article class="benefit reveal">
+            <div class="benefit-header">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+              </span>
+              <span>Гибкая настройка</span>
+            </div>
+            <p>Настраивай практически любую функцию под себя: слайдеры, режимы, бинды, палитры HSB+Alpha. Поддерживаются конфигурации — переключайся между пресетами в один клик.</p>
+          </article>
+
+          <article class="benefit reveal">
+            <div class="benefit-header">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z"/></svg>
+              </span>
+              <span>Оптимизация</span>
+            </div>
+            <p>Мы постоянно улучшаем оптимизацию клиента и самой игры. Благодаря этому ShizaClient комфортно запускается даже на слабых компьютерах и Android/FCL.</p>
+          </article>
+
+          <article class="benefit reveal">
+            <div class="benefit-header">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></svg>
+              </span>
+              <span>Частые обновления</span>
+            </div>
+            <p>Мы регулярно обновляем функционал: добавляем новые модули и совершенствуем уже существующие. Благодаря этому клиент остаётся актуальным на любых серверах.</p>
+          </article>
+
+          <article class="benefit reveal">
+            <div class="benefit-header">
+              <span class="benefit-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10Z"/><path d="M8 9h8M8 13h5"/></svg>
+              </span>
+              <span>Лучшая поддержка</span>
+            </div>
+            <p>Поможем по любому вопросу, связанному с клиентом: установка, настройка, ошибки. Пиши в GitHub Issues — всегда открыты к обратной связи.</p>
+          </article>
         </div>
-        <div class="row">
-          <span class="num">02</span>
-          <div>
-            <h2>Модули</h2>
-            <p>Combat, Movement, Player, Render и Misc — включение в один клик, настройка в один клик.</p>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="section section-tight" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+            <div>
+              <span class="stat-value">50+</span>
+              <p>модулей в клиенте</p>
+            </div>
           </div>
-        </div>
-        <div class="row">
-          <span class="num">03</span>
-          <div>
-            <h2>Конфиги и HUD</h2>
-            <p>Локальные и облачные конфиги, пресеты и HUD. Всё аккуратно и без визуального шума.</p>
+          <div class="stat-card reveal">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18c3-2.5 3-15.5 0-18Z"/></svg></span>
+            <div>
+              <span class="stat-value">5</span>
+              <p>тем ClickGui на выбор</p>
+            </div>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 16l9 5 9-5M3 12l9 5 9-5"/></svg></span>
+            <div>
+              <span class="stat-value">1.21.11</span>
+              <p>Minecraft · Fabric</p>
+            </div>
+          </div>
+          <div class="stat-card reveal">
+            <span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2 0-4.5-1-4.5-3.5S10 1.5 12 7Zm0 0c2 0 4.5-1 4.5-3.5S14 1.5 12 7Z"/></svg></span>
+            <div>
+              <span class="stat-value">0 ₽</span>
+              <p>бесплатно и открыто</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="install">
-      <h2 class="section-title">Установка</h2>
-      <ol class="steps">
-        <li><span>Fabric Loader</span> для Minecraft <b>1.21.11</b></li>
-        <li><span>Fabric API</span> в папку <code>.minecraft/mods</code></li>
-        <li><span>ShizaClient.jar</span> в ту же папку <code>mods</code></li>
-      </ol>
-      <div class="cta">
-        <p>Последняя версия — на GitHub Releases.</p>
-        <a class="btn btn-primary" href="https://github.com/StasikJennyMod/shizaclient/releases/latest" target="_blank" rel="noopener">
-          Скачать с GitHub
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8"/></svg>
-        </a>
+    <!-- ===== SHOWCASE ===== -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="showcase-head reveal">
+          <span class="eyebrow">Интерфейс</span>
+          <h2>ClickGui, в котором всё на своих местах</h2>
+          <p>Слева — категории и служебные вкладки, в центре — список модулей с поиском, справа — параметры выбранного модуля.</p>
+        </div>
+
+        <div class="showcase-window reveal" aria-hidden="true">
+          <div class="showcase-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="showcase-title">Shiza Client · ClickGui</span>
+          </div>
+          <div class="gui gui-big">
+            <div class="gui-titlebar">
+              <span class="gui-logo">S</span>
+              <span class="gui-name">Shiza</span>
+              <span class="gui-search">Поиск модулей…</span>
+            </div>
+            <div class="gui-body">
+              <aside class="gui-rail">
+                <span class="active">Combat</span>
+                <span>Movement</span>
+                <span>Player</span>
+                <span>Render</span>
+                <span>Misc</span>
+                <em></em>
+                <span>Favorites</span>
+                <span>Configs</span>
+                <span>HUD</span>
+              </aside>
+              <div class="gui-list">
+                <div class="gui-row"><span class="pill on"></span>Kill Aura<i>on</i></div>
+                <div class="gui-row"><span class="pill"></span>Criticals</div>
+                <div class="gui-row active"><span class="pill on"></span>Velocity<i>on</i></div>
+                <div class="gui-row"><span class="pill"></span>Auto Clicker</div>
+                <div class="gui-row"><span class="pill"></span>Reach</div>
+                <div class="gui-row"><span class="pill"></span>Trigger Bot</div>
+                <div class="gui-row"><span class="pill on"></span>Target Strafe<i>on</i></div>
+                <div class="gui-row"><span class="pill"></span>Anti Bot</div>
+              </div>
+              <aside class="gui-inspector">
+                <div class="gui-h">Velocity</div>
+                <div class="gui-field">
+                  <label>Mode</label>
+                  <span class="gui-pills"><b>Jump</b><b>Cancel</b><b>Reverse</b></span>
+                </div>
+                <div class="gui-field">
+                  <label>Horizontal</label>
+                  <span class="gui-slider"><i style="width:62%"></i></span>
+                </div>
+                <div class="gui-field">
+                  <label>Vertical</label>
+                  <span class="gui-slider"><i style="width:38%"></i></span>
+                </div>
+                <div class="gui-field">
+                  <label>Color</label>
+                  <span class="gui-color"><i></i><b>#7C5CFF</b></span>
+                </div>
+                <div class="gui-field gui-field-row">
+                  <label>Sync</label>
+                  <span class="gui-toggle"></span>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-features">
+          <span class="chip reveal">ЛКМ — включить модуль</span>
+          <span class="chip reveal">ПКМ — настройки и бинды</span>
+          <span class="chip reveal">СКМ — назначить клавишу</span>
+          <span class="chip reveal">Поиск и избранное</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DOWNLOAD / PRODUCTS ===== -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Наши услуги</span>
+          <h2>Установка в три шага</h2>
+          <p>Всё бесплатно: скачай Fabric, Fabric API и сам ShizaClient.</p>
+        </div>
+
+        <div class="products">
+          <article class="product reveal">
+            <span class="product-tag">Шаг 1</span>
+            <h3>Fabric Loader</h3>
+            <p class="product-desc">Установи Fabric Loader для Minecraft 1.21.11 и запусти игру хотя бы один раз.</p>
+            <div class="product-foot">
+              <span class="product-price">Бесплатно</span>
+              <a class="btn btn-outline btn-sm" href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Скачать</a>
+            </div>
+          </article>
+
+          <article class="product reveal">
+            <span class="product-tag">Шаг 2</span>
+            <h3>Fabric API</h3>
+            <p class="product-desc">Скачай мод Fabric API для 1.21.11 и положи его в папку <code>.minecraft/mods</code>.</p>
+            <div class="product-foot">
+              <span class="product-price">Бесплатно</span>
+              <a class="btn btn-outline btn-sm" href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Скачать</a>
+            </div>
+          </article>
+
+          <article class="product product-featured reveal">
+            <span class="product-tag product-tag-accent">Шаг 3</span>
+            <h3>ShizaClient</h3>
+            <p class="product-desc">Скачай последнюю версию клиента и положи jar-файл в ту же папку <code>mods</code>.</p>
+            <div class="product-foot">
+              <span class="product-price">Бесплатно</span>
+              <a class="btn btn-primary btn-sm" href="https://github.com/StasikJennyMod/shizaclient/releases/latest" target="_blank" rel="noopener">Скачать</a>
+            </div>
+          </article>
+
+          <article class="product reveal">
+            <span class="product-tag">Обновления</span>
+            <h3>GitHub Releases</h3>
+            <p class="product-desc">История версий, список изменений и все файлы клиента в одном месте.</p>
+            <div class="product-foot">
+              <span class="product-price">Всегда свежее</span>
+              <a class="btn btn-outline btn-sm" href="https://github.com/StasikJennyMod/shizaclient/releases" target="_blank" rel="noopener">Открыть</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SUPPORT ===== -->
+    <section class="section section-tight" id="support">
+      <div class="container">
+        <div class="support-card reveal">
+          <div>
+            <span class="eyebrow">Поддержка</span>
+            <h2>Остались вопросы?</h2>
+            <p>Нашли баг или нужна помощь с установкой — создай issue в GitHub-репозитории. Мы всегда на связи.</p>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-primary" href="https://github.com/StasikJennyMod/shizaclient/issues" target="_blank" rel="noopener">Задать вопрос</a>
+            <a class="btn btn-outline" href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer wrap">
-    <span>© ShizaClient</span>
-    <span>Не связан с Mojang Studios и Microsoft.</span>
-    <a href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">GitHub</a>
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <div class="footer-col">
+          <a class="brand" href="#top">
+            <span class="brand-logo">S</span>
+            <span>Shiza<span class="brand-accent">Client</span></span>
+          </a>
+          <p>Лучший клиент для комфортной игры.</p>
+        </div>
+        <div class="footer-col footer-col-center">
+          <span>Следи за обновлениями</span>
+          <a href="https://github.com/StasikJennyMod/shizaclient/releases" target="_blank" rel="noopener">GitHub Releases</a>
+        </div>
+        <div class="footer-col footer-col-right">
+          <a href="#about">О нас</a>
+          <a href="#download">Скачать</a>
+          <a href="#support">Поддержка</a>
+          <a href="https://github.com/StasikJennyMod/shizaclient" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ShizaClient</span>
+        <span>Не связан с Mojang Studios и Microsoft. Minecraft — торговая марка Mojang Synergies AB.</span>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    // Плавное появление секций
-    document.documentElement.classList.add("js");
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".row, .section-title, .steps, .cta").forEach(function (el) { io.observe(el); });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
